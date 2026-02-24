@@ -1,52 +1,101 @@
-# Simple Wordle Clone (Python)
+# Simple Wordle Clone (Python) 🟩🟨⬛
 
-A simple command-line Wordle game written in Python. Guess the hidden word before you run out of attempts!
+A command-line Wordle game written in Python — now with color output, statistics tracking, hard mode, and a much bigger word list!
+
+## Features
+
+| Feature | Description |
+|---|---|
+| 🎨 **Color-coded output** | Green / Yellow / Gray letter feedback right in the terminal |
+| ⌨️ **Live keyboard tracker** | See which letters you've used and their status after every guess |
+| 📊 **Win/loss statistics** | Tracks games played, win %, streaks, and guess distribution — saved between sessions |
+| 🔥 **Hard mode** | Correct (green) letters must stay in position; yellow letters must be reused |
+| 🔄 **Play again** | Keep playing without restarting the script |
+| 📖 **Expanded word list** | 100+ curated five-letter words (up from 10) |
 
 ## How It Works
 
-A random word is selected from a built-in word list. You have **6 attempts** to guess the correct word. After each guess, you'll receive feedback on your letters:
+A random 5-letter word is chosen each round. You have **6 attempts** to guess it. After each guess you get color-coded feedback:
 
-| Symbol | Meaning |
-|--------|---------|
-| `C` | ✅ Correct letter, correct position |
-| `W` | 🟡 Correct letter, wrong position |
-| `X` | ❌ Letter not in the word |
+| Color | Symbol | Meaning |
+|---|---|---|
+| 🟩 Green | ✅ | Correct letter, correct position |
+| 🟨 Yellow | 🟡 | Correct letter, wrong position |
+| ⬛ Gray | ⬛ | Letter not in the word |
 
 ### Example
 
 ```
-Welcome to Wordle!
-Guess the 5-letter word. You have 6 attempts.
+── Attempt 1/6: bread
+  B  R  E  A  D   ⬛🟡⬛✅⬛
 
-Attempt 1: bread
-XCCXW
+  Q W E R T Y U I O P
+  A S D F G H J K L
+  Z X C V B N M
 
-Attempt 2: trust
-XXXXX
-
-Attempt 3: ready
-XCCWX
+Attempt 2/6: ready
+  R  E  A  D  Y   🟡🟡✅⬛⬛
 ...
 ```
 
-## Word List
+## Hard Mode Rules
 
-The current word list contains 10 five-letter words:
+When hard mode is enabled:
+- Any **green** letter must stay in the **same position** in all future guesses.
+- Any **yellow** letter must be **included** somewhere in all future guesses.
 
-`apple`, `house`, `bread`, `light`, `happy`, `table`, `water`, `music`, `plant`, `world`
+## Statistics
 
-You can expand the list by editing the `word_list` variable in `wordle.py`.
+After every game your stats are saved to `wordle_stats.json`:
+
+```
+── Statistics ──────────────────
+  Played:         12
+  Win %:          83%
+  Current streak: 4
+  Max streak:     7
+
+  Guess distribution:
+  1: █ 1
+  2: ███ 3
+  3: ████ 4
+  4: ██ 2
+  5:  0
+  6:  0
+```
+
+## Getting Started
+
+No external dependencies required — just Python 3.6+.
+
+```bash
+git clone https://github.com/kaaeell/Simple-Wordle-Clone.git
+cd Simple-Wordle-Clone
+python "Simple Wordle Clone.py"
+```
+
+> **Note:** Color output works on macOS, Linux, and Windows Terminal. Classic Windows Command Prompt may not render ANSI colors.
+
+## Project Structure
+
+```
+Simple-Wordle-Clone/
+├── Simple Wordle Clone.py   # Main game script
+├── wordle_stats.json        # Auto-created on first play
+├── README.md
+└── LICENSE
+```
+
+## Roadmap / Ideas
+
+- [ ] Load word list from an external `words.txt` file
+- [ ] GUI version using `tkinter` or a web front-end
+- [ ] Daily word mode (same word for everyone each day)
+- [ ] Difficulty selector (4-letter or 6-letter words)
 
 ## Contributing
 
-Contributions are welcome! Some ideas for improvements:
-
-- Add a larger word list or load words from a file
-- Add color-coded terminal output
-- Track win/loss statistics across sessions
-- Add a hard mode
-
-Feel free to open an issue or submit a pull request!
+Contributions are welcome! Feel free to open an issue or submit a pull request.
 
 ## License
 
